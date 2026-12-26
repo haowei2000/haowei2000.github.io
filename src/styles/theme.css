@@ -1,0 +1,12 @@
+:root {
+  --ink: #1d1b18;
+  --muted: #524b43;
+  --accent: #722e24;
+  --rule: #b8ae9e;
+  --paper: #faf8f2;
+  --forest: #304c39;
+  background: var(--paper);
+  color: var(--ink);
+  font: 17px/1.45 'Fraunces Variable', 'Noto Serif SC', 'Songti SC', serif;
+  scrollbar-gutter: stable;
+}

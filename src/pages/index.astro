@@ -1,0 +1,23 @@
+---
+import { Image } from 'astro:assets';
+import portrait from '../../assets/img/prof_pic.png';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { profile, publications, projects, education, awards } from '../data/content.js';
+const rows = [
+  ...publications.map(p => ({ type: 'Paper', meta: p.year, text: p.title, printDetail: [p.authors, p.venue].join(' · '), href: 'https://doi.org/' + p.doi })),
+  ...projects.map(p => ({ type: 'Project', text: p.name, href: p.url })),
+  ...education.map(e => ({
+    type: 'Education', meta: e.years, text: e.institution, detail: e.program + ' · ' + e.detail,
+  })),
+  ...profile.interests.map(text => ({ type: 'Research', text })),
+  ...awards.map(text => ({ type: 'Award', text })),
+  ...profile.skills.map(([text, detail]) => ({ type: 'Skills', text, detail })),
+  { type: 'Repository', text: 'GitHub · haowei2000', href: profile.github },
+  { type: 'Contact', text: profile.email, href: 'mailto:' + profile.email },
+];
+---
+<BaseLayout title="Speak" rows={rows}>
+  <Image slot="avatar" src={portrait} width={240} height={240} alt="" loading="eager" />
+  <p>{profile.subtitle}</p>
+  <p>{profile.bio}</p>
+</BaseLayout>

@@ -1,0 +1,53 @@
+---
+import '@fontsource-variable/fraunces';
+import '../styles/editorial.css';
+import { profile, principles } from '../data/content.js';
+const { title, rows, section = 'speak', description = profile.subtitle } = Astro.props;
+const icons = import.meta.glob('../icons/*.svg', { eager: true, import: 'default' });
+function iconFor(type: string) {
+  const name = type === 'Repository' ? 'link' : type === 'Research' ? 'note' : type.toLowerCase();
+  return icons[`../icons/${name}.svg`];
+}
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <title>{title} · {profile.name}</title>
+  </head>
+  <body data-section={section}>
+    <nav aria-label="Sections">
+      {principles.map(({ slug, title: label }) => {
+        const Icon = iconFor(slug);
+        return (
+        <a href={slug === 'speak' ? '/' : `/${slug}/`} aria-label={label} title={label}
+           aria-current={section === slug ? 'true' : undefined}>
+          <Icon aria-hidden="true" />
+        </a>
+        );
+      })}
+    </nav>
+    <main>
+      <h1>{title}<a class="profile" href="/"><slot name="avatar" />{profile.name}</a></h1>
+      <slot />
+      <ul>
+        {rows.map(({ type, meta, text, detail, printDetail, href }) => {
+          const Icon = iconFor(type);
+          const Tag = href ? 'a' : 'div';
+          return (
+            <li>
+              <Tag href={href}>
+                <Icon class="kind" data-kind={type} role="img" aria-label={type} />
+                <span title={detail ? [text, detail].join(" · ") : text}>{text}{detail && <em>{detail}</em>}{printDetail && <em class="print-only">{printDetail}</em>}</span>
+                {meta && <small>{meta}</small>}
+              </Tag>
+            </li>
+          );
+        })}
+      </ul>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { projects } from '../data/content.js';
+const rows = projects.map(p => ({ type: 'Project', text: p.name, detail: p.tools + ' · ' + p.summary, href: p.url }));
+---
+<BaseLayout section="trash" title="Projects" rows={rows} />

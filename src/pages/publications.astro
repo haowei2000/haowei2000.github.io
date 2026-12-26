@@ -1,0 +1,9 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { publications } from '../data/content.js';
+const rows = publications.map(p => ({
+  type: 'Paper', meta: p.year, text: p.title, detail: [p.authors, p.venue, 'DOI ' + p.doi].join(' · '),
+  href: 'https://doi.org/' + p.doi,
+}));
+---
+<BaseLayout title="Publications" rows={rows} />

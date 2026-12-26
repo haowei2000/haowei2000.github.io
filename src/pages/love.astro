@@ -1,0 +1,9 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+const rows = [
+  { type: 'Note', text: 'Books with margins', detail: 'Ideas become more generous when there is room to annotate them.' },
+  { type: 'Note', text: 'Patient tools', detail: 'The best systems do not ask people to become machines before they can use them.' },
+  { type: 'Note', text: 'Ordinary evidence', detail: 'A useful observation often begins with something too small to call a result.' },
+];
+---
+<BaseLayout section="love" title="Love" rows={rows} description="Personal notes by Haowei Wang." />

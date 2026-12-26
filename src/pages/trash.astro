@@ -1,0 +1,9 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { projects, profile } from '../data/content.js';
+const rows = [
+  ...projects.map(p => ({ type: 'Project', text: p.name, href: p.url })),
+  { type: 'Repository', text: 'haowei2000', href: profile.github },
+];
+---
+<BaseLayout section="trash" title="Trash" rows={rows} description="Experiments and prototypes by Haowei Wang." />

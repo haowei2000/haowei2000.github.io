@@ -62,9 +62,9 @@ max_width: 930px
 # -----------------------------------------------------------------------------
 # Display links to the page with a preview object on social media.
 # see https://schema.org/docs/faq.html for more information
-serve_og_meta: false # Include Open Graph meta tags in the HTML head
-serve_schema_org: false # Include Schema.org in the HTML head
-og_image: # The site-wide (default for all links) Open Graph preview image
+serve_og_meta: true # Include Open Graph meta tags in the HTML head
+serve_schema_org: true # Include Schema.org in the HTML head
+og_image: https://haowei2000.github.io/assets/img/prof_pic.jpg # The site-wide (default for all links) Open Graph preview image
 
 # -----------------------------------------------------------------------------
 # Social integration
@@ -168,13 +168,9 @@ disqus_shortname: al-folio # put your disqus shortname
 # External sources.
 # If you have blog posts published on medium.com or other external sources,
 # you can display them in your blog by adding a link to the RSS feed.
-external_sources:
-- name: medium.com
-  rss_url: https://medium.com/@al-folio/feed
-- name: Google Blog
-  posts:
-  - url: https://blog.google/technology/ai/google-gemini-update-flash-ai-assistant-io-2024/
-    published_date: 2024-05-14
+# External feeds are intentionally disabled so production builds remain
+# deterministic and do not depend on third-party network availability.
+external_sources: []
 
 # -----------------------------------------------------------------------------
 # Newsletter
@@ -231,6 +227,8 @@ kramdown:
 include: [ "_pages" ]
 exclude:
 - bin/
+- _posts/2020-09-28-twitter.md
+- assets/jupyter/blog.ipynb
 - CONTRIBUTING.md
 - CUSTOMIZE.md
 - Dockerfile
@@ -469,7 +467,7 @@ third_party_libraries:
     version: "5.5.0"
   google_fonts:
     url:
-      fonts: "https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&display=swap"
+      fonts: "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Noto+Serif+SC:wght@400;500;600;700&family=Material+Icons&display=swap"
   highlightjs:
     integrity:
       css:
